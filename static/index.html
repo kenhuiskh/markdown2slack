@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markdown to Slack</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Markdown to Slack mrkdwn</p>
+        <h1 id="page-title">Convert Markdown into Slack-ready messages.</h1>
+        <p class="intro">Paste Markdown on the left, copy Slack formatting on the right. Nothing is stored.</p>
+      </section>
+
+      <section class="workspace" aria-label="Markdown converter">
+        <div class="panel input-panel">
+          <div class="panel-header">
+            <h2>Markdown</h2>
+            <button class="ghost" id="sample" type="button">Load sample</button>
+          </div>
+          <textarea id="markdown" spellcheck="false" aria-label="Markdown input" placeholder="# Weekly update&#10;&#10;- Shipped **billing fixes**&#10;- Read [release notes](https://example.com)&#10;&#10;| Area | Status |&#10;| --- | --- |&#10;| API | Done |&#10;&#10;```&#10;go test ./...&#10;```"></textarea>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-header">
+            <h2>Slack message</h2>
+            <button id="copy" type="button">Copy</button>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Output views">
+            <button class="tab active" id="preview-tab" type="button" role="tab" aria-selected="true">Preview</button>
+            <button class="tab" id="mrkdwn-tab" type="button" role="tab" aria-selected="false">mrkdwn</button>
+          </div>
+
+          <div class="preview" id="preview" role="tabpanel" aria-labelledby="preview-tab">
+            <p class="empty">Converted Slack preview appears here.</p>
+          </div>
+          <textarea class="slack-output hidden" id="slack" spellcheck="false" readonly role="tabpanel" aria-labelledby="mrkdwn-tab"></textarea>
+        </div>
+      </section>
+
+      <p class="status" id="status" aria-live="polite">Ready</p>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
